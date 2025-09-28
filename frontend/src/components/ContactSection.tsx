@@ -50,7 +50,7 @@ const ContactSection = () => {
     setIsSubmitting(true);
 
     try {
-      await axios.post('http://localhost:5000/api/contact', formData);
+      await axios.post('https://devkron-backend.vercel.app/api/contact', formData);
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       toast({
