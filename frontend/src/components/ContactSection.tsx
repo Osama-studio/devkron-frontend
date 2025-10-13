@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import axios from 'axios';
+import api from '@/lib/axios.js';
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -50,8 +51,7 @@ const ContactSection = () => {
     setIsSubmitting(true);
 
     try {
-      await axios.post('https://devkron-backend.vercel.app/api/contact', formData);
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await api.post('/api/contact', formData);
 
       toast({
         title: "Message Sent Successfully!",
@@ -65,9 +65,13 @@ const ContactSection = () => {
         message: ''
       });
     } catch (error) {
+      const msg =
+        error?.response?.data?.error ||
+        error?.message ||
+        "Failed to send message. Please try again.";
       toast({
         title: "Error",
-        description: "Failed to send message. Please try again.",
+        description: msg,
         variant: "destructive"
       });
     } finally {
