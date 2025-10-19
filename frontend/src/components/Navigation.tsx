@@ -8,12 +8,19 @@ const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -33,8 +40,11 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'glass-card' : 'bg-transparent'
-      }`}>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-[80] transition-all duration-300 ${
+        isScrolled ? 'glass-card' : 'bg-transparent'
+      }`}
+    >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div
@@ -49,6 +59,7 @@ const Navigation = () => {
             <span className="text-2xl font-bold gradient-text">Devkron Soft</span>
           </div>
 
+          {/* Desktop */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <button
@@ -67,12 +78,13 @@ const Navigation = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile toggle */}
           <div className="md:hidden">
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((v) => !v)}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
@@ -81,25 +93,34 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4">
-            <div className="flex flex-col space-y-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-left text-foreground hover:text-primary transition-colors duration-300 font-medium"
+          <>
+            {/* ✅ Blurred backdrop (always visible, even before scroll) */}
+            <div
+              className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-md"
+              onClick={() => setIsOpen(false)}
+            />
+
+            {/* Your existing mobile menu — just raised above the backdrop */}
+            <div className="md:hidden mt-4 pb-4 relative z-[70]">
+              <div className="flex flex-col space-y-4">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-left text-foreground hover:text-primary transition-colors duration-300 font-medium"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <Button
+                  onClick={() => scrollToSection('contact')}
+                  className="glow-button bg-gradient-primary hover:opacity-90 mt-4"
                 >
-                  {item.label}
-                </button>
-              ))}
-              <Button
-                onClick={() => scrollToSection('contact')}
-                className="glow-button bg-gradient-primary hover:opacity-90 mt-4"
-              >
-                Get In Touch
-              </Button>
+                  Get In Touch
+                </Button>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </nav>

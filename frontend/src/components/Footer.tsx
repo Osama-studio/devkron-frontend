@@ -75,10 +75,10 @@ const Footer = () => {
                 <div className="flex items-center text-muted-foreground">
                   <span className="font-medium mr-2">Email:</span>
                   <a 
-                    href="mailto:devkronsoft@gmail.com"
+                    href="mailto:support@devkronsoft.com"
                     className="text-primary hover:text-accent transition-colors"
                   >
-                    devkronsoft@gmail.com
+                    support@devkronsoft.com
                   </a>
                 </div>
                 <div className="flex items-center text-muted-foreground">

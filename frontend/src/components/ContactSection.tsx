@@ -83,7 +83,7 @@ const ContactSection = () => {
     {
       icon: Mail,
       title: "Email",
-      content: "devkronsoft@gmail.com",
+      content: "support@devkronsoft.com",
       description: "Send us an email anytime"
     },
     {
